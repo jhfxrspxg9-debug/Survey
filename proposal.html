@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quick Survey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #ffd6e7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: white;
+  width: 85%;
+  max-width: 350px;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  background: #ff5c8a;
+  color: white;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h2>Quick survey 💬</h2>
+  <p>How do you usually feel about online surveys?</p>
+
+  <button onclick="next(1)">Fun</button>
+  <button onclick="next(1)">Depends</button>
+  <button onclick="next(1)">Not a fan</button>
+</div>
+
+<script>
+let step = 1;
+
+function next(n) {
+  step += n;
+  const card = document.getElementById("card");
+
+  if (step === 2) {
+    card.innerHTML = `
+      <h2>One more 👀</h2>
+      <p>Do you enjoy surprises?</p>
+      <button onclick="next(1)">Yes</button>
+      <button onclick="next(1)">Sometimes</button>
+      <button onclick="next(1)">Not really</button>
+    `;
+  }
+
+  else if (step === 3) {
+    card.innerHTML = `
+      <h2>Last one 💗</h2>
+      <p>What matters most?</p>
+      <button onclick="next(1)">Trust</button>
+      <button onclick="next(1)">Comfort</button>
+      <button onclick="next(1)">Connection</button>
+    `;
+  }
+
+  else {
+    card.innerHTML = `
+      <h2>Okay…</h2>
+      <p>I actually made this because I like you.</p>
+      <p>Will you go out with me? 💕</p>
+      <button onclick="alert('She said YES 💖')">Yes</button>
+      <button onclick="alert('Still cute 😌')">Let’s see</button>
+    `;
+  }
+}
+</script>
+
+</body>
+</html>
